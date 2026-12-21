@@ -70,7 +70,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24 text-slate-500 text-sm">
+      <div className="flex items-center justify-center py-24 text-sm text-slate-500">
         Loading dashboard analytics...
       </div>
     );
@@ -78,11 +78,11 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
-        <p className="text-red-700 font-medium">{error}</p>
+      <div className="p-6 text-center border border-red-200 bg-red-50 rounded-2xl">
+        <p className="font-medium text-red-700">{error}</p>
         <button
           onClick={reload}
-          className="mt-3 px-4 py-2 text-sm bg-red-600 text-white rounded-lg"
+          className="px-4 py-2 mt-3 text-sm text-white bg-red-600 rounded-lg"
         >
           Retry
         </button>
@@ -93,12 +93,12 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-500/20">
+      <div className="flex flex-col justify-between gap-4 p-6 text-white shadow-lg sm:flex-row sm:items-center bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 rounded-2xl shadow-indigo-500/20">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">
             Dashboard Overview
           </h2>
-          <p className="text-indigo-100 text-sm mt-1">
+          <p className="mt-1 text-sm text-indigo-100">
             Track workforce metrics, department distribution, and recent hires
             at a glance.
           </p>
@@ -112,7 +112,7 @@ export default function Dashboard() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="Total Employees"
           value={stats.total}
@@ -146,8 +146,8 @@ export default function Dashboard() {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="p-6 bg-white border shadow-sm lg:col-span-2 rounded-2xl border-slate-200/80">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-semibold text-slate-900">
@@ -203,14 +203,14 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col">
+        <div className="flex flex-col p-6 bg-white border shadow-sm rounded-2xl border-slate-200/80">
           <div>
             <h3 className="font-semibold text-slate-900">Employment Status</h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Active vs inactive split
             </p>
           </div>
-          <div className="h-72 relative flex-1">
+          <div className="relative flex-1 h-72">
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pb-7">
               <span className="text-3xl font-bold text-slate-900">
                 {stats.activeRate}%
@@ -247,7 +247,7 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Joiners */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div className="overflow-hidden bg-white border shadow-sm rounded-2xl border-slate-200/80">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div>
             <h3 className="font-semibold text-slate-900">Recent Joiners</h3>
@@ -263,8 +263,8 @@ export default function Dashboard() {
           </Link>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead className="bg-slate-50/70 text-xs uppercase text-slate-500">
+          <table className="w-full text-sm text-left border-collapse">
+            <thead className="text-xs uppercase bg-slate-50/70 text-slate-500">
               <tr>
                 <th className="px-6 py-3 font-semibold">Employee</th>
                 <th className="px-6 py-3 font-semibold">Department</th>
@@ -276,11 +276,11 @@ export default function Dashboard() {
               {stats.recentJoiners.map((emp) => (
                 <tr
                   key={emp.id}
-                  className="hover:bg-slate-50/80 transition-colors"
+                  className="transition-colors hover:bg-slate-50/80"
                 >
                   <td className="px-6 py-3.5">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-semibold text-xs flex items-center justify-center">
+                      <div className="flex items-center justify-center text-xs font-semibold text-indigo-700 bg-indigo-100 rounded-full w-9 h-9">
                         {getInitials(emp.fullName)}
                       </div>
                       <div>

@@ -15,7 +15,7 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.error("MongoDB connection error:", err));
 
-// SIGN UP (Naya user hamesha "user" role ke saath banega)
+
 app.post("/api/auth/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -33,7 +33,7 @@ app.post("/api/auth/register", async (req, res) => {
       name: name.trim(),
       email: email.toLowerCase().trim(),
       password: hashedPassword,
-      role: "user", // Security: self-signup se admin nahi ban sakta
+      role: "user", 
     });
 
     const token = jwt.sign(
@@ -56,7 +56,7 @@ app.post("/api/auth/register", async (req, res) => {
   }
 });
 
-// SIGN IN
+
 app.post("/api/auth/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -90,7 +90,7 @@ app.post("/api/auth/login", async (req, res) => {
   }
 });
 
-// --- Employee & Counter Models ---
+
 const counterSchema = new mongoose.Schema({
   _id: { type: String, required: true },
   seq: { type: Number, default: 1000 },
@@ -107,7 +107,7 @@ const employeeSchema = new mongoose.Schema(
 const Employee =
   mongoose.models.Employee || mongoose.model("Employee", employeeSchema);
 
-// GET all employees
+
 app.get("/api/employees", async (req, res) => {
   try {
     const employees = await Employee.find().sort({ createdAt: -1 });
@@ -118,7 +118,7 @@ app.get("/api/employees", async (req, res) => {
   }
 });
 
-// GET single employee by id (EMP-XXXX or _id)
+
 app.get("/api/employees/:id", async (req, res) => {
   try {
     const emp =
@@ -132,7 +132,7 @@ app.get("/api/employees/:id", async (req, res) => {
   }
 });
 
-// POST create employee (with atomic EMP-XXXX ID)
+
 app.post("/api/employees", async (req, res) => {
   try {
     const counter = await Counter.findByIdAndUpdate(
@@ -149,7 +149,6 @@ app.post("/api/employees", async (req, res) => {
   }
 });
 
-// PUT update employee
 app.put("/api/employees/:id", async (req, res) => {
   try {
     const updated =
@@ -168,7 +167,7 @@ app.put("/api/employees/:id", async (req, res) => {
   }
 });
 
-// DELETE employee
+
 app.delete("/api/employees/:id", async (req, res) => {
   try {
     const deleted =
