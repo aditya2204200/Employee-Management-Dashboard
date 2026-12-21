@@ -9,10 +9,10 @@ export const fetchEmployeesApi = () => axios.get(API_URL);
 export const fetchEmployeeByIdApi = (id) => axios.get(`${API_URL}/${id}`);
 
 export const createEmployeeApi = async (data) => {
-  // 1. Existing employees se sabse bada EMP number nikaalein
+  
   const { data: employees } = await axios.get(API_URL);
 
-  let maxNum = 1000; // Default start: pehla employee EMP-1001 banega
+  let maxNum = 1000; 
   employees.forEach((emp) => {
     const match = String(emp.id || "").match(/^EMP-(\d+)$/);
     if (match) {
@@ -21,7 +21,7 @@ export const createEmployeeApi = async (data) => {
     }
   });
 
-  // 2. Agla serial ID attach karein (e.g. EMP-1006)
+  
   const newEmployee = {
     ...data,
     id: `EMP-${maxNum + 1}`,
