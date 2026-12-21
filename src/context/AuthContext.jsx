@@ -2,7 +2,8 @@ import { createContext, useContext, useState } from "react";
 import axios from "axios";
 
 const AuthContext = createContext();
-const API_BASE = "http://localhost:5000/api/auth";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = `${API_URL}/api/auth`;
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
