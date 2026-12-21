@@ -90,6 +90,99 @@ app.post("/api/auth/login", async (req, res) => {
   }
 });
 
+// --- Employee & Counter Models ---
+const counterSchema = new mongoose.Schema({
+  _id: { type: String, required: true },
+  seq: { type: Number, default: 1000 },
+});
+const Counter =
+  mongoose.models.Counter || mongoose.model("Counter", counterSchema);
+
+const employeeSchema = new mongoose.Schema(
+  {
+    id: { type: String, unique: true },
+  },
+  { timestamps: true, strict: false },
+);
+const Employee =
+  mongoose.models.Employee || mongoose.model("Employee", employeeSchema);
+
+// GET all employees
+app.get("/api/employees", async (req, res) => {
+  try {
+    const employees = await Employee.find().sort({ createdAt: -1 });
+    res.json(employees);
+  } catch (err) {
+    console.error("Fetch employees error:", err);
+    res.status(500).json({ message: "Failed to fetch employees." });
+  }
+});
+
+// GET single employee by id (EMP-XXXX or _id)
+app.get("/api/employees/:id", async (req, res) => {
+  try {
+    const emp =
+      (await Employee.findOne({ id: req.params.id })) ||
+      (await Employee.findById(req.params.id).catch(() => null));
+    if (!emp) return res.status(404).json({ message: "Employee not found." });
+    res.json(emp);
+  } catch (err) {
+    console.error("Fetch single employee error:", err);
+    res.status(500).json({ message: "Error fetching employee." });
+  }
+});
+
+// POST create employee (with atomic EMP-XXXX ID)
+app.post("/api/employees", async (req, res) => {
+  try {
+    const counter = await Counter.findByIdAndUpdate(
+      "employeeId",
+      { $inc: { seq: 1 } },
+      { new: true, upsert: true, setDefaultsOnInsert: true },
+    );
+    const empId = `EMP-${counter.seq}`;
+    const employee = await Employee.create({ ...req.body, id: empId });
+    res.status(201).json(employee);
+  } catch (err) {
+    console.error("Create employee error:", err);
+    res.status(500).json({ message: "Failed to create employee." });
+  }
+});
+
+// PUT update employee
+app.put("/api/employees/:id", async (req, res) => {
+  try {
+    const updated =
+      (await Employee.findOneAndUpdate({ id: req.params.id }, req.body, {
+        new: true,
+      })) ||
+      (await Employee.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+      }).catch(() => null));
+    if (!updated)
+      return res.status(404).json({ message: "Employee not found." });
+    res.json(updated);
+  } catch (err) {
+    console.error("Update employee error:", err);
+    res.status(500).json({ message: "Failed to update employee." });
+  }
+});
+
+// DELETE employee
+app.delete("/api/employees/:id", async (req, res) => {
+  try {
+    const deleted =
+      (await Employee.findOneAndDelete({ id: req.params.id })) ||
+      (await Employee.findByIdAndDelete(req.params.id).catch(() => null));
+    if (!deleted)
+      return res.status(404).json({ message: "Employee not found." });
+    res.json({ message: "Employee deleted." });
+  } catch (err) {
+    console.error("Delete employee error:", err);
+    res.status(500).json({ message: "Failed to delete employee." });
+  }
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () =>
   console.log(`Server running on http://localhost:${PORT}`),
