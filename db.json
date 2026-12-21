@@ -1,0 +1,69 @@
+{
+  "employees": [
+    {
+      "id": "EMP-1004",
+      "fullName": "Sneha Nair",
+      "email": "sneha.nair@company.com",
+      "department": "Engineering",
+      "designation": "Backend Engineer",
+      "joiningDate": "2023-11-20",
+      "status": "Active"
+    },
+    {
+      "id": "EMP-1005",
+      "fullName": "Vikram Singh",
+      "email": "vikram.singh@company.com",
+      "department": "Sales",
+      "designation": "Account Executive",
+      "joiningDate": "2021-09-05",
+      "status": "Active"
+    },
+    {
+      "employeeId": "EMP-3621",
+      "fullName": "Saumy",
+      "email": "saumy@gmail.com",
+      "department": "Engineering",
+      "designation": "Web Devloper",
+      "joiningDate": "2026-12-22",
+      "status": "Inactive",
+      "id": "c-dX_HnzGzw"
+    },
+    {
+      "employeeId": "EMP-9517",
+      "fullName": "Aditya Raj",
+      "email": "ar7079201@gmail.com",
+      "department": "Engineering",
+      "designation": "Web Devloper",
+      "joiningDate": "2027-01-01",
+      "status": "Inactive",
+      "id": "Qno17wG0JZA"
+    },
+    {
+      "employeeId": "EMP-8718",
+      "fullName": "Aarav Mishra",
+      "email": "aarav@gmail.com",
+      "department": "Marketing",
+      "designation": "UI/UX Designer",
+      "joiningDate": "2026-12-01",
+      "status": "Active",
+      "id": "Ezv0mjDE_cg"
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-1",
+      "name": "Admin User",
+      "email": "admin@company.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "USR-2",
+      "name": "Standard User",
+      "email": "user@company.com",
+      "password": "user123",
+      "role": "user"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
